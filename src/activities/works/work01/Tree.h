@@ -7,29 +7,23 @@
 #include <vector>
 #include <SDL2/SDL.h>
 
-// A classe Tree representa um objeto "árvore" em nossa cena.
 class Tree {
 private:
-    // O "modelo" da árvore: um polígono para o tronco e vetores de DTOs para a copa e frutos.
     Polygon trunk;
     std::vector<CircleData> canopyParts;
-    std::vector<CircleData> apples;
+    std::vector<CircleData> apples; // Manteremos as maçãs, pois faziam parte do modelo original
 
-    // Cores
     Color trunkColor;
-    std::vector<Color> canopyColors;
+    Color canopyColor; // Apenas uma cor principal para as folhas
     Color appleColor;
 
 public:
-    // O construtor cria o modelo da árvore em uma posição e escala específicas.
-    Tree(Point position, float scale = 1.0f);
+    // Construtor atualizado:
+    // - position: Posição do tronco em pixels (canto inferior central).
+    // - width/height: Dimensões da base do tronco e altura total da árvore em pixels.
+    // - trunkColor, canopyColor: Cores recebidas do CSV.
+    Tree(Point position, int baseWidth, int totalHeight, Color trunkC, Color canopyC);
 
-    // Métodos para aplicar transformações ao objeto inteiro.
-    void translate(int dx, int dy);
-    void rotate(Point pivot, float angleDegrees);
-    void scale(Point pivot, float scaleX, float scaleY);
-
-    // O método que desenha a árvore na tela.
     void draw(SDL_Renderer* renderer);
 };
 

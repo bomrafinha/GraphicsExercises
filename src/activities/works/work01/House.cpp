@@ -1,60 +1,51 @@
 #include "House.h"
-#include "../../../algorithms/Renderer.h"          // Caminho corrigido
-#include "../../../algorithms/transformations/Transform.h" // Caminho corrigido
+#include "../../../algorithms/transformations/Transform.h"
+#include "../../../algorithms/Renderer.h"
 
-House::House(Point position, float scale) {
-    // A lógica interna do construtor permanece a mesma
+House::House(Point screenPosition, int screenWidth, int screenHeight,
+             Color wallColor, Color roofColor, Color doorColor) {
+    
+    // Corpo da casa
     Polygon body;
-    body.vertices.push_back({0, 0});
-    body.vertices.push_back({200, 0});
-    body.vertices.push_back({200, 125});
-    body.vertices.push_back({0, 125});
+    body.vertices.push_back({0, screenHeight}); // Inferior Esquerdo
+    body.vertices.push_back({screenWidth, screenHeight}); // Inferior Direito
+    body.vertices.push_back({screenWidth, 0}); // Superior Direito
+    body.vertices.push_back({0, 0}); // Superior Esquerdo
     parts.push_back(body);
-    partColors.push_back(Color(255, 228, 181));
+    partColors.push_back(wallColor);
 
+    // Telhado
     Polygon roof;
-    roof.vertices.push_back({0, 125});
-    roof.vertices.push_back({100, 200});
-    roof.vertices.push_back({200, 125});
+    roof.vertices.push_back({0, 0}); // Base Esquerda (topo da parede)
+    roof.vertices.push_back({screenWidth / 2, -screenWidth / 2}); // Pico (acima da parede)
+    roof.vertices.push_back({screenWidth, 0}); // Base Direita (topo da parede)
     parts.push_back(roof);
-    partColors.push_back(Color(139, 69, 19));
+    partColors.push_back(roofColor);
 
+    // Porta
+    int doorWidth = screenWidth / 4;
+    int doorHeight = static_cast<int>(screenHeight * 0.6);
     Polygon door;
-    door.vertices.push_back({75, 0});
-    door.vertices.push_back({125, 0});
-    door.vertices.push_back({125, 100});
-    door.vertices.push_back({75, 100});
+    door.vertices.push_back({screenWidth / 2 - doorWidth / 2, screenHeight}); // Base Inferior Esquerda
+    door.vertices.push_back({screenWidth / 2 + doorWidth / 2, screenHeight}); // Base Inferior Direita
+    door.vertices.push_back({screenWidth / 2 + doorWidth / 2, screenHeight - doorHeight}); // Superior Direita
+    door.vertices.push_back({screenWidth / 2 - doorWidth / 2, screenHeight - doorHeight}); // Superior Esquerda
     parts.push_back(door);
-    partColors.push_back(Color(160, 82, 45));
+    partColors.push_back(doorColor);
 
     for (auto& part : parts) {
-        Transform::scale(part, {0, 0}, scale, scale);
-        Transform::translate(part, position.x, position.y);
+        Transform::translate(part, screenPosition.x, screenPosition.y);
     }
 }
 
 void House::draw(SDL_Renderer* renderer) {
     Renderer& r = Renderer::getInstance();
     for (size_t i = 0; i < parts.size(); ++i) {
-        r.fillPolygon(parts[i], partColors[i], parts[i].vertices[0]);
+        Point seed = {
+            (parts[i].vertices[0].x + parts[i].vertices[2].x) / 2, 
+            (parts[i].vertices[0].y + parts[i].vertices[2].y) / 2
+        };
+        r.fillPolygon(parts[i], partColors[i], seed);
         r.drawPolygon(parts[i], Color::Black);
-    }
-}
-
-void House::translate(int dx, int dy) {
-    for (auto& part : parts) {
-        Transform::translate(part, dx, dy);
-    }
-}
-
-void House::rotate(Point pivot, float angleDegrees) {
-    for (auto& part : parts) {
-        Transform::rotate(part, pivot, angleDegrees);
-    }
-}
-
-void House::scale(Point pivot, float scaleX, float scaleY) {
-    for (auto& part : parts) {
-        Transform::scale(part, pivot, scaleX, scaleY);
     }
 }

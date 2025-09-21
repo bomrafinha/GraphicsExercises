@@ -1,8 +1,8 @@
 #ifndef HOUSE_H
 #define HOUSE_H
 
-#include "../../../primitives/Polygon.h" // Caminho corrigido
-#include "../../../primitives/Color.h"   // Caminho corrigido
+#include "../../../primitives/Polygon.h"
+#include "../../../primitives/Color.h"
 #include <vector>
 #include <SDL2/SDL.h>
 
@@ -12,10 +12,10 @@ private:
     std::vector<Color> partColors;
 
 public:
-    House(Point position, float scale = 1.0f);
-    void translate(int dx, int dy);
-    void rotate(Point pivot, float angleDegrees);
-    void scale(Point pivot, float scaleX, float scaleY);
+    // Construtor com todos os parâmetros necessários, já em pixels.
+    House(Point screenPosition, int screenWidth, int screenHeight,
+          Color wallColor, Color roofColor, Color doorColor);
+
     void draw(SDL_Renderer* renderer);
 };
 
