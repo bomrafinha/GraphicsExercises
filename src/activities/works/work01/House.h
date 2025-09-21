@@ -12,7 +12,6 @@ private:
     std::vector<Color> partColors;
 
 public:
-    // Construtor com todos os parâmetros necessários, já em pixels.
     House(Point screenPosition, int screenWidth, int screenHeight,
           Color wallColor, Color roofColor, Color doorColor);
 

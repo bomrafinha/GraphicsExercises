@@ -9,12 +9,10 @@
 
 RegularPolygon::RegularPolygon(const DrawingContext& context) : context(context) {}
 
-// Função auxiliar interna para calcular os vértices de um polígono regular
 Polygon calculateVertices(const RegularPolygonData& data) {
     Polygon poly;
-    if (data.sides < 3) return poly; // Um polígono precisa de pelo menos 3 lados
+    if (data.sides < 3) return poly;
 
-    // Calcula o ângulo entre cada vértice
     float angleStep = 2.0f * M_PI / data.sides;
 
     for (int i = 0; i < data.sides; ++i) {
@@ -25,9 +23,6 @@ Polygon calculateVertices(const RegularPolygonData& data) {
     }
     return poly;
 }
-
-
-// --- IMPLEMENTAÇÃO DOS MÉTODOS DE DESENHO ---
 
 void RegularPolygon::drawOutline(SDL_Renderer* renderer, const RegularPolygonData& data) {
     drawOutline(renderer, data, context.defaultColor);
@@ -43,12 +38,7 @@ void RegularPolygon::drawFilled(SDL_Renderer* renderer, const RegularPolygonData
 }
 
 void RegularPolygon::drawFilled(SDL_Renderer* renderer, const RegularPolygonData& data, const Color& borderColor, const Color& fillColor) {
-    // 1. Calcula os vértices do polígono.
     Polygon poly = calculateVertices(data);
-
-    // 2. Preenche o polígono. O centro é um ponto "semente" seguro para o Flood Fill.
     Renderer::getInstance().fillPolygon(poly, fillColor, data.center);
-
-    // 3. Desenha a borda por cima para um acabamento perfeito.
     Renderer::getInstance().drawPolygon(poly, borderColor);
 }

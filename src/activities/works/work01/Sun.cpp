@@ -2,25 +2,21 @@
 #include "../../../algorithms/transformations/Transform.h"
 #include "../../../shapes/Circle.h"
 #include "../../../dto/DrawingContext.h"
-#include "../../../algorithms/Renderer.h" // Adicionado para usar o Renderer
+#include "../../../algorithms/Renderer.h"
 #include <cmath>
 
 #ifndef M_PI
 #define M_PI 3.14159265358979323846
 #endif
 
-// O construtor recebe dados em PIXELS e constrói o objeto.
 Sun::Sun(Point screenPosition, int screenRadius, Color color) {
     this->bodyColor = color;
-    this->rayColor = color; // Cor dos raios é fixa
-    
-    // O corpo do sol é definido em coordenadas locais (em torno de 0,0)
+    this->rayColor = color;
     this->body = {{0, 0}, screenRadius};
     
     const int numRays = 12;
     float angleStep = 360.0f / numRays;
 
-    // Os raios são definidos em relação ao corpo
     for (int i = 0; i < numRays; ++i) {
         float angle = i * angleStep;
         float angleRad = angle * M_PI / 180.0f;
@@ -39,7 +35,6 @@ Sun::Sun(Point screenPosition, int screenRadius, Color color) {
         rays.push_back(ray);
     }
     
-    // A única transformação inicial é mover o objeto para sua posição final na tela.
     this->translate(screenPosition.x, screenPosition.y);
 }
 

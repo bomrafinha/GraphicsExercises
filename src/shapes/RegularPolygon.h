@@ -6,7 +6,6 @@
 #include "../dto/RegularPolygonData.h"
 #include <SDL2/SDL.h>
 
-// Classe "ferramenta" para desenhar polígonos regulares.
 class RegularPolygon {
 private:
     DrawingContext context;
@@ -14,7 +13,6 @@ private:
 public:
     RegularPolygon(const DrawingContext& context);
 
-    // --- MÉTODOS DE DESENHO ---
     void drawOutline(SDL_Renderer* renderer, const RegularPolygonData& data);
     void drawOutline(SDL_Renderer* renderer, const RegularPolygonData& data, const Color& borderColor);
     

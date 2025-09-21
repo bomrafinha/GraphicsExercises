@@ -23,24 +23,24 @@ Work01::Work01()
     int sunSrdRadius = static_cast<int>((sunSruWidth / 2.0f) * scaleRatioX);
     sun = std::make_unique<Sun>(sunSrdPosition, sunSrdRadius, sunColor);
 
-    // --- 3. Cria a Cerca ---
-    Point fenceSruPos = {10, 10};
-    float fenceSruTotalWidth = 20.0f;
+// --- 3. Cria a Cerca ---
+    Point fenceSruPos = {10, 25};
+    float fenceSruTotalWidth = 10.0f; // Este é o valor que a Fence agora usará para o seu tamanho total
     float fenceSruPostHeight = 1.5f;
     Color fenceColor = Color::Yellow;
     float fenceRotation = 10.0f;
-    int numPosts = 4; 
+    // int numPosts = 7; // REMOVIDO: Não é mais passado para o construtor da Fence
 
     Point fenceSrdPos = WindowViewport::transform(fenceSruPos, sru_min, sru_size, srd_min, srd_size);
     int fenceSrdPostHeight = static_cast<int>(fenceSruPostHeight * scaleRatioY);
-    int fenceSrdPostWidth = static_cast<int>(fenceSrdPostHeight * 0.15f);
+    // int fenceSrdPostWidth = static_cast<int>(fenceSrdPostHeight * 0.15f); // REMOVIDO: Calculado internamente
     int fenceSrdRailHeight = static_cast<int>(fenceSrdPostHeight * 0.1f);
+    int fenceSrdTotalWidth = static_cast<int>(fenceSruTotalWidth * scaleRatioX); // Convertendo a largura total
     
     fence = std::make_unique<Fence>(
         fenceSrdPos, 
-        numPosts, 
+        fenceSrdTotalWidth, // NOVO: Passando a largura total em pixels
         fenceSrdPostHeight, 
-        fenceSrdPostWidth, 
         fenceSrdRailHeight, 
         fenceColor,
         fenceRotation
