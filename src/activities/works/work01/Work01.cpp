@@ -1,67 +1,59 @@
 #include "Work01.h"
 #include "../../../algorithms/transformations/WindowViewport.h"
-#include <vector> // Necessário para std::vector, se ainda não estiver
+#include <vector>
 
 Work01::Work01() 
-    : App("Trabalho 01: Testando a Classe Fence (FINALMENTE CORRIGIDA)", 1024, 768, Color(135, 206, 250)) // Céu azul
+    : App("Trabalho 01: Calculando Postes da Cerca", 1024, 768, Color(135, 206, 250))
 {
-    // --- 1. Define os parâmetros da Cena (SRU e SRD) ---
-    sru_size = {40, 30}; // Universo de 40x30 metros
-    Point srd_size = {width, height}; // Tela de 1024x768 pixels
+    // --- 1. Define os parâmetros da Cena ---
+    sru_size = {40, 30};
+    Point srd_size = {width, height};
     Point sru_min = {0, 0};
     Point srd_min = {0, 0};
+    float scaleRatioX = (float)srd_size.x / sru_size.x;
+    float scaleRatioY = (float)srd_size.y / sru_size.y;
     
     Renderer::getInstance().configure(renderer);
     
-    // --- 2. Cria o Sol (como antes, para ter um contexto visual) ---
-    Point sunSruPosition = {36, 26}; // Posição em metros do CSV
-    float sunSruWidth = 2.0f;        // Largura em metros do CSV
-    Color sunColor = Color::Yellow; // Cor Laranja do CSV
-
-    Point sunSrdPosition = WindowViewport::transform(sunSruPosition, sru_min, sru_size, srd_min, srd_size);
-    float scaleRatioX = (float)srd_size.x / sru_size.x;
-    int sunSrdRadius = static_cast<int>((sunSruWidth / 2.0f) * scaleRatioX);
-    sun = std::make_unique<Sun>(sunSrdPosition, sunSrdRadius, sunColor);
-
-
-    // --- 3. SIMULANDO A LEITURA DA CERCA DO CSV ---
-    // Parâmetros da Cerca do CSV (em metros)
-    Point fenceSruPos = {10, 20}; // Localizacao;0;10;
-    float fenceSruHeight = 1.5f; // Altura;1;
-    float fenceSruWidth = 1.0f;  // Largura;1; (largura de um poste, não da cerca inteira)
-    Color fenceCsvColor = Color::White; // Cor;Amarela;
-    float fenceRotationDegrees = 0.0f; // Inclinacao;10;
-    int numPostsFromCsv = 5; // Contamos 4 cercas no CSV, cada uma representa um poste.
-
-    // --- 4. WORK01 FAZ A CONVERSÃO PARA PIXELS E CRIA A CERCA ---
+    // --- 2. Cria o Sol (como antes) ---
+    // (código do Sol omitido para focar na Cerca)
     
-    // Converte a posição base da cerca para pixels
+    // --- 3. DADOS DA CERCA (Simulando o CSV com a nova regra) ---
+    Point fenceSruPos = {2, 10};        // Posição em metros
+    float fenceSruTotalWidth = 20.0f; // LARGURA TOTAL da cerca em metros
+    float fenceSruPostHeight = 1.5f;    // Altura do poste em metros
+    Color fenceColor = Color::Yellow;
+    float fenceRotation = 10.0f;
+
+    // --- 4. WORK01 FAZ A CONVERSÃO E O CÁLCULO ---
+    
+    // Converte a posição e as dimensões para pixels (SRD)
     Point fenceSrdPos = WindowViewport::transform(fenceSruPos, sru_min, sru_size, srd_min, srd_size);
+    int fenceSrdTotalWidth = static_cast<int>(fenceSruTotalWidth * scaleRatioX);
+    int fenceSrdPostHeight = static_cast<int>(fenceSruPostHeight * scaleRatioY);
+    // A largura de cada poste será uma fração da altura, por exemplo.
+    int fenceSrdPostWidth = static_cast<int>(fenceSrdPostHeight * 0.15f);
+    int fenceSrdRailHeight = static_cast<int>(fenceSrdPostHeight * 0.1f);
 
-    // Converte as dimensões base dos postes e corrimãos para pixels
-    float scaleRatioY = (float)srd_size.y / sru_size.y;
-    int fenceSrdHeight = static_cast<int>(fenceSruHeight * scaleRatioY);
-    int fenceSrdWidth = static_cast<int>(fenceSruWidth * scaleRatioX);
-    int fenceSrdRailHeight = static_cast<int>(0.12f * scaleRatioY); // Um valor razoável para a altura do corrimão
-
-    // Cria a instância da Cerca com os dados em PIXELS
+    // CÁLCULO DO NÚMERO DE POSTES
+    // Como você disse, a quantidade de postes é definida no fonte.
+    // Vamos usar um valor fixo para o teste.
+    int numPosts = 10;
+    
+    // --- 5. CRIA O OBJETO FENCE COM OS DADOS CALCULADOS ---
     fence = std::make_unique<Fence>(
         fenceSrdPos, 
-        numPostsFromCsv, 
-        fenceSrdHeight, 
-        fenceSrdWidth, 
+        numPosts, 
+        fenceSrdPostHeight, 
+        fenceSrdPostWidth, 
         fenceSrdRailHeight, 
-        fenceCsvColor,
-        fenceRotationDegrees // Inclinação
+        fenceColor,
+        fenceRotation
     );
 }
 
 void Work01::onRender() {
-    // Desenha o Sol
-    if (sun) {
-        sun->draw(renderer);
-    }
-    // Desenha a Cerca
+    // if (sun) { sun->draw(renderer); } // Desativado para focar no teste da cerca
     if (fence) {
         fence->draw(renderer);
     }
