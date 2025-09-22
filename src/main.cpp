@@ -4,7 +4,7 @@
 int main(int argc, char* argv[]) {
     
     // Para trocar de exercício, você só mexe nesta linha:
-    std::unique_ptr<App> exercicio = createWork01("D:/Softwares/Faculdade/GraphicsExercises/app/scene.csv");
+    std::unique_ptr<App> exercicio = createWork01("D:/Softwares/Faculdade/GraphicsExercises/app/casas.csv");
 
     // Roda o exercício escolhido
     exercicio->run();
