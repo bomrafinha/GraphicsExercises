@@ -3,9 +3,14 @@ Resolucao;1024;768;
 Metros;40;30;
 Cor;Ciano brilhante;
 Sol;
-Localizacao;36;26;
-Altura;2;
-Largura;2;
+Localizacao;0;0;
+Altura;5;
+Largura;5;
+Cor:Laranja;
+Sol;
+Localizacao;5;5;
+Altura;5;
+Largura;5;
 Cor:Laranja;
 
 

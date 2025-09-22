@@ -3,24 +3,24 @@ Resolucao;1024;768;
 Metros;40;30;
 Cor;Ciano brilhante;
 Arvore;
-Localizacao;5;20;
+Localizacao;0;0;
 Altura;5;
-Largura;4;
+Largura;5;
 CorTronco;Marrom;
 CorFolhas;Verde;
 Arvore;
-Localizacao;16;30;
-Altura;6;
-Largura;7;
+Localizacao;5;5;
+Altura;5;
+Largura;5;
 CorTronco;Marrom;
 CorFolhas;Lima;
 Arvore;
-Localizacao;16;30;
-Altura;6;
-Largura;7;
+Localizacao;10;10;
+Altura;5;
+Largura;5;
 CorTronco;Marrom;
 CorFolhas;Lima;
-Inclinacao;-15;
+Inclinacao;0;
 
 
 
