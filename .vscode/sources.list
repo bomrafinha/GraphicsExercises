@@ -25,6 +25,8 @@ src/shapes/Rectangle.cpp
 src/shapes/Circle.cpp
 src/shapes/RegularPolygon.cpp
 
+src/dto/SceneObjectData.cpp
+
 src/activities/lessons/Exercise01.cpp
 src/activities/lessons/Exercise02.cpp
 src/activities/lessons/Exercise03.cpp

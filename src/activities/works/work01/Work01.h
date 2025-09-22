@@ -5,7 +5,7 @@
 #include "Sun.h"
 #include "Fence.h"
 #include "House.h"
-#include "Tree.h" // Incluído
+#include "Tree.h"
 #include <memory>
 #include <vector>
 
@@ -13,12 +13,14 @@ class Work01 : public App {
 private:
     Point sru_size;
     
-    std::unique_ptr<Sun> sun;
-    std::unique_ptr<Fence> fence;
+    // Vetores para guardar as instâncias finais dos objetos desenháveis
+    std::vector<Sun> suns;
+    std::vector<Fence> fences;
     std::vector<House> houses;
-    std::vector<Tree> trees; // Vetor para as árvores
+    std::vector<Tree> trees;
 
 public:
+    // O construtor agora é o responsável por carregar e processar a cena.
     Work01();
     void onRender() override;
 };
