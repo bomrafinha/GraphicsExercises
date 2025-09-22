@@ -21,6 +21,6 @@ std::unique_ptr<App> createLesson03();
 std::unique_ptr<App> createLesson04(); 
 std::unique_ptr<App> createLesson05(); 
 
-std::unique_ptr<App> createWork01();
+std::unique_ptr<App> createWork01(const std::string& csvFilePath);
 
 #endif

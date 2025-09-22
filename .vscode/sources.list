@@ -2,6 +2,8 @@ src/main.cpp
 
 src/core/App.cpp
 
+src/utils/CsvFileReader.cpp
+
 src/primitives/Point.cpp
 src/primitives/Color.cpp
 src/primitives/Polygon.cpp
@@ -46,4 +48,5 @@ src/activities/works/work01/House.cpp
 src/activities/works/work01/Tree.cpp
 src/activities/works/work01/Sun.cpp
 src/activities/works/work01/Fence.cpp
+src/activities/works/work01/SceneDataParser.cpp
 src/activities/works/work01/Work01.cpp

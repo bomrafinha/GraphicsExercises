@@ -21,7 +21,7 @@ private:
 
 public:
     // O construtor agora é o responsável por carregar e processar a cena.
-    Work01();
+    Work01(const std::string& csvFilePath);
     void onRender() override;
 };
 

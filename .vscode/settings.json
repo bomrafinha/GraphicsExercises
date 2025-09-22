@@ -66,6 +66,8 @@
         "ios": "cpp",
         "locale": "cpp",
         "memory": "cpp",
-        "vector": "cpp"
+        "vector": "cpp",
+        "numbers": "cpp",
+        "text_encoding": "cpp"
     }
 }
