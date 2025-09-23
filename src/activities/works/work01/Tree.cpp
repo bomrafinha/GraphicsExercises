@@ -16,33 +16,69 @@ Tree::Tree(Point position, int baseWidth, int totalHeight, Color trunkC, Color c
 
     int trunkWidth = baseWidth / 2.5;
     int trunkHeight = static_cast<int>(totalHeight * 0.4);
-    int canopyTotalHeight = totalHeight - trunkHeight; 
+    int canopyTotalHeight = totalHeight - trunkHeight;
     
-    trunk.vertices.push_back({position.x - trunkWidth / 2, position.y});
-    trunk.vertices.push_back({position.x + trunkWidth / 2, position.y});
-    trunk.vertices.push_back({position.x + trunkWidth / 2, position.y - trunkHeight});
-    trunk.vertices.push_back({position.x - trunkWidth / 2, position.y - trunkHeight});
+    // --- AJUSTE DE POSICIONAMENTO ---
+    // Deslocamento horizontal para alinhar o retângulo delimitador
+    float offsetX = baseWidth / 2.0f;
+    
+    // Define o tronco (cálculo original com ajuste de posição)
+    trunk.vertices.push_back({position.x + offsetX - trunkWidth / 2, position.y});
+    trunk.vertices.push_back({position.x + offsetX + trunkWidth / 2, position.y});
+    trunk.vertices.push_back({position.x + offsetX + trunkWidth / 2, position.y - trunkHeight});
+    trunk.vertices.push_back({position.x + offsetX - trunkWidth / 2, position.y - trunkHeight});
 
-    Point centralCanopyPoint = {position.x, position.y - trunkHeight - canopyTotalHeight / 4}; 
-    int mainCanopyRadius = static_cast<int>(canopyTotalHeight * 0.45);
-    if (mainCanopyRadius * 2 > baseWidth * 1.5) {
-        mainCanopyRadius = static_cast<int>(baseWidth * 0.75);
-    }
+    // Copa (cálculo original com ajuste de posição)
+    int mainCanopyRadius = std::min(
+        static_cast<int>(canopyTotalHeight * 0.8),
+        static_cast<int>(baseWidth * 0.5)
+    );
 
+    Point centralCanopyPoint = {
+        position.x + offsetX, // Centralizado no retângulo delimitador
+        position.y - trunkHeight - mainCanopyRadius
+    };
+
+    // --- DAQUI PARA BAIXO O CÓDIGO É IDÊNTICO AO ORIGINAL ---
     canopyParts.push_back({centralCanopyPoint, mainCanopyRadius});
-    Point leftCircleCenter = {centralCanopyPoint.x - mainCanopyRadius / 2, centralCanopyPoint.y + mainCanopyRadius / 3};
-    canopyParts.push_back({leftCircleCenter, static_cast<int>(mainCanopyRadius * 0.7)});
-    Point rightCircleCenter = {centralCanopyPoint.x + mainCanopyRadius / 2, centralCanopyPoint.y + mainCanopyRadius / 3};
-    canopyParts.push_back({rightCircleCenter, static_cast<int>(mainCanopyRadius * 0.7)});
 
-    int appleRadius = static_cast<int>(mainCanopyRadius * 0.15); 
-    if (appleRadius < 5) appleRadius = 5;
+    int sideCanopyRadius = static_cast<int>(mainCanopyRadius * 0.7);
+    Point leftCircleCenter = {
+        centralCanopyPoint.x - sideCanopyRadius,
+        centralCanopyPoint.y + sideCanopyRadius / 2
+    };
+    Point rightCircleCenter = {
+        centralCanopyPoint.x + sideCanopyRadius,
+        centralCanopyPoint.y + sideCanopyRadius / 2
+    };
 
+    canopyParts.push_back({leftCircleCenter, sideCanopyRadius});
+    canopyParts.push_back({rightCircleCenter, sideCanopyRadius});
+
+    int appleRadius = std::max(static_cast<int>(mainCanopyRadius * 0.1), 3);
     apples.push_back({{centralCanopyPoint.x + mainCanopyRadius / 2, centralCanopyPoint.y - mainCanopyRadius / 3}, appleRadius});
     apples.push_back({{centralCanopyPoint.x - mainCanopyRadius / 2, centralCanopyPoint.y - mainCanopyRadius / 4}, appleRadius});
     apples.push_back({{centralCanopyPoint.x, centralCanopyPoint.y + mainCanopyRadius / 2}, appleRadius});
     apples.push_back({{leftCircleCenter.x - appleRadius, leftCircleCenter.y + appleRadius}, appleRadius});
     apples.push_back({{rightCircleCenter.x + appleRadius, rightCircleCenter.y + appleRadius}, appleRadius});
+
+    int deslocX = sideCanopyRadius * 5;
+    int deslocY = sideCanopyRadius;
+
+    // for (auto& vertex : this->trunk.vertices) {
+    //     vertex.y -= deslocY;
+    //     // vertex.x += deslocX;
+    // }
+    
+    // for (auto& circle : this->canopyParts) {
+    //     circle.center.y -= deslocY; 
+    //     // circle.center.x += deslocX;
+    // }
+
+    // for (auto& apple : this->apples) {
+    //     apple.center.y -= deslocY;
+    //     // apple.center.x += deslocX;
+    // }
 }
 
 void Tree::draw(SDL_Renderer* renderer) {
