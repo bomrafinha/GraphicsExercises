@@ -68,6 +68,13 @@
         "memory": "cpp",
         "vector": "cpp",
         "numbers": "cpp",
-        "text_encoding": "cpp"
+        "text_encoding": "cpp",
+        "deque": "cpp",
+        "map": "cpp",
+        "unordered_map": "cpp",
+        "functional": "cpp",
+        "numeric": "cpp",
+        "random": "cpp",
+        "fstream": "cpp"
     }
 }

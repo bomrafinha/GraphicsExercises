@@ -23,7 +23,7 @@
                 "command": "/usr/bin/g++",
                 "args": [
                     "@.vscode/sources.list",
-                     "-I", "${workspaceFolder}/src",
+                    "-I", "${workspaceFolder}/src",
                     "-lSDL2main", "-lSDL2",
                     "-o", "${workspaceFolder}/app/GraphicsExercises",
                     "-g"
