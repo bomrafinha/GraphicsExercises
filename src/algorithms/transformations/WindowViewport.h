@@ -5,7 +5,6 @@
 
 class WindowViewport {
 public:
-    // Assinatura corrigida para usar Pontos
     static Point transform(const Point& worldPoint, Point winMin, Point winMax, Point viewMin, Point viewMax);
 };
 #endif

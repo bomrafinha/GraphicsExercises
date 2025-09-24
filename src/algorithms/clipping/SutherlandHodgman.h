@@ -6,7 +6,6 @@
 
 class SutherlandHodgman {
 public:
-    // Assinatura corrigida para usar Pontos.
     static Polygon clipPolygon(const Polygon& subjectPolygon, Point clipMin, Point clipMax);
 };
 

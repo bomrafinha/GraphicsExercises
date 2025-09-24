@@ -12,15 +12,12 @@
 class Work01 : public App {
 private:
     Point sru_size;
-    
-    // Vetores para guardar as instâncias finais dos objetos desenháveis
     std::vector<Sun> suns;
     std::vector<Fence> fences;
     std::vector<House> houses;
     std::vector<Tree> trees;
 
 public:
-    // O construtor agora é o responsável por carregar e processar a cena.
     Work01(const std::string& csvFilePath);
     void onRender() override;
 };

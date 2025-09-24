@@ -23,9 +23,8 @@ void Bresenham::drawLine(SDL_Renderer* renderer, Point p1, Point p2, Color color
 void Bresenham::drawCircle(SDL_Renderer* renderer, Point center, int radius, Color color) {
     SDL_SetRenderDrawColor(renderer, color.r, color.g, color.b, color.a);
     int x = 0, y = radius;
-    int d = 3 - 2 * radius; // Parâmetro de decisão inicial
+    int d = 3 - 2 * radius; 
     
-    // Função auxiliar para desenhar os 8 pontos simétricos (octantes)
     auto drawPoints = [&](int cx, int cy, int _x, int _y) {
         SDL_RenderDrawPoint(renderer, cx + _x, cy + _y);
         SDL_RenderDrawPoint(renderer, cx - _x, cy + _y);
@@ -39,9 +38,8 @@ void Bresenham::drawCircle(SDL_Renderer* renderer, Point center, int radius, Col
 
     drawPoints(center.x, center.y, x, y);
     while (y >= x) {
-        x++; // Itera sobre o primeiro octante
+        x++; 
 
-        // Atualiza o parâmetro de decisão para escolher o próximo pixel
         if (d > 0) {
             y--;
             d = d + 4 * (x - y) + 10;

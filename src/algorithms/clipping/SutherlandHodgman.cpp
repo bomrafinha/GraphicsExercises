@@ -2,24 +2,23 @@
 #include <limits>
 #include <vector>
 
-// Namespace anônimo para a função auxiliar, tornando-a local a este arquivo.
 namespace {
     Point intersect(Point p1, Point p2, int edge, Point min, Point max) {
-        if (p2.x == p1.x) { // Linha vertical
+        if (p2.x == p1.x) { 
             if (edge == 0) return {min.x, p1.y};
             if (edge == 1) return {max.x, p1.y};
         }
-        if (p2.y == p1.y) { // Linha horizontal
+        if (p2.y == p1.y) { 
             if (edge == 2) return {p1.x, min.y};
             if (edge == 3) return {p1.x, max.y};
         }
 
         float m = static_cast<float>(p2.y - p1.y) / static_cast<float>(p2.x - p1.x);
         
-        if (edge == 0) return {min.x, static_cast<int>(p1.y + m * (min.x - p1.x))}; // Left
-        if (edge == 1) return {max.x, static_cast<int>(p1.y + m * (max.x - p1.x))}; // Right
-        if (edge == 2) return {static_cast<int>(p1.x + (min.y - p1.y) / m), min.y}; // Bottom
-        if (edge == 3) return {static_cast<int>(p1.x + (max.y - p1.y) / m), max.y}; // Top
+        if (edge == 0) return {min.x, static_cast<int>(p1.y + m * (min.x - p1.x))}; 
+        if (edge == 1) return {max.x, static_cast<int>(p1.y + m * (max.x - p1.x))}; 
+        if (edge == 2) return {static_cast<int>(p1.x + (min.y - p1.y) / m), min.y}; 
+        if (edge == 3) return {static_cast<int>(p1.x + (max.y - p1.y) / m), max.y}; 
         return {};
     }
 }

@@ -1,7 +1,6 @@
 #ifndef ALGORITHM_TYPE_H
 #define ALGORITHM_TYPE_H
 
-// Define os "sabores" de algoritmos que podemos escolher para cada tarefa.
 namespace Algorithm {
     // Algoritmos para desenhar linhas
     enum class Drawing {

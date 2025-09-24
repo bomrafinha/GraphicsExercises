@@ -7,35 +7,18 @@ Fence::Fence(Point screenPosition, int totalFenceWidth, int postHeight, int rail
     
     const int numPosts = 7;
 
-    // Calcular o espaço total ocupado por postes e vãos
-    // Queremos que haja um "vão" (ou espaço) nas bordas também.
-    // Assim, teremos (numPosts + 1) "vãos" e numPosts "postes".
-    // A ideia é que o primeiro e o último poste tenham um espaço igual antes e depois deles.
+    float postRatio = 0.5f; 
 
-    float postRatio = 0.5f; // Proporção da largura de um poste em relação a um espaço. Ajuste conforme necessário.
 
-    // A largura total será dividida em (numPosts * postRatio) para os postes
-    // e (numPosts + 1) * (1 - postRatio) para os espaços (incluindo as bordas).
-    // Para simplificar, vamos pensar em N postes e N+1 gaps (incluindo as bordas).
-    // Cada gap tem uma largura G, e cada poste tem uma largura P = G * postRatio.
-
-    // Largura total = numPosts * P + (numPosts + 1) * G
-    // totalFenceWidth = numPosts * (G * postRatio) + (numPosts + 1) * G
-    // totalFenceWidth = G * (numPosts * postRatio + numPosts + 1)
-    // G = totalFenceWidth / (numPosts * postRatio + numPosts + 1)
-
-    float G = (float)totalFenceWidth / (numPosts * postRatio + numPosts + 1); // Largura de um "gap" (espaço)
+    float G = (float)totalFenceWidth / (numPosts * postRatio + numPosts + 1); 
     int actualGapWidth = static_cast<int>(G);
     int actualPostWidth = static_cast<int>(G * postRatio);
 
-    // Garantir tamanhos mínimos para não desaparecerem
     if (actualPostWidth < 3 && totalFenceWidth > 0) actualPostWidth = 3;
     if (actualGapWidth < 1 && totalFenceWidth > 0) actualGapWidth = 1;
 
-    // A posição inicial é o primeiro "gap" de borda
     int currentLocalX = actualGapWidth;
     
-    // Desenho dos Postes
     for (int i = 0; i < numPosts; ++i) {
         Polygon post;
         post.vertices.push_back({currentLocalX, 0});
@@ -47,7 +30,6 @@ Fence::Fence(Point screenPosition, int totalFenceWidth, int postHeight, int rail
         currentLocalX += actualPostWidth + actualGapWidth;
     }
 
-    // Corrimãos (Rails)
     Polygon topRail;
     topRail.vertices.push_back({0, postHeight - railHeight});
     topRail.vertices.push_back({totalFenceWidth, postHeight - railHeight});
@@ -62,7 +44,6 @@ Fence::Fence(Point screenPosition, int totalFenceWidth, int postHeight, int rail
     bottomRail.vertices.push_back({0, railHeight});
     parts.push_back(bottomRail);
     
-    // Transformações Finais
     for (auto& part : parts) {
         Transform::rotate(part, {0,0}, rotationDegrees);
         Transform::translate(part, screenPosition.x, screenPosition.y - postHeight);

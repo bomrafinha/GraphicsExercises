@@ -22,7 +22,6 @@ void Bezier::drawCurve(SDL_Renderer* renderer, Point p0, Point p1, Point p2, Poi
     SDL_SetRenderDrawColor(renderer, color.r, color.g, color.b, color.a);
     
     Point lastPoint = p0;
-    // Itera com um número de passos para desenhar segmentos de linha que aproximam a curva.
     for (int i = 1; i <= 1000; ++i) {
         float t = i / 1000.0f;
         Point newPoint = getCubicBezierPoint(t, p0, p1, p2, p3);

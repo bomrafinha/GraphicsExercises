@@ -3,7 +3,6 @@
 
 #include "../primitives/Point.h"
 
-// DTO: Um contêiner simples para os dados que definem um círculo.
 struct CircleData {
     Point center;
     int radius;

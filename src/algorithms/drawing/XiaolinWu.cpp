@@ -2,7 +2,6 @@
 #include <cmath>
 #include <algorithm>
 
-// Helpers (funções auxiliares)
 int XiaolinWu::iPartOfNumber(float x) { return floor(x); }
 float XiaolinWu::fPartOfNumber(float x) { return x - floor(x); }
 float XiaolinWu::rfPartOfNumber(float x) { return 1.0f - fPartOfNumber(x); }
@@ -26,7 +25,6 @@ void XiaolinWu::drawLine(SDL_Renderer* renderer, Point p0, Point p1, Color color
     float dy = y1 - y0;
     float gradient = (dx == 0) ? 1.0 : dy / dx;
 
-    // Lida com o primeiro ponto
     int xend = round(x0);
     float yend = y0 + gradient * (xend - x0);
     float xgap = rfPartOfNumber(x0 + 0.5);
@@ -46,7 +44,6 @@ void XiaolinWu::drawLine(SDL_Renderer* renderer, Point p0, Point p1, Color color
     }
     float intery = yend + gradient;
 
-    // Lida com o último ponto
     xend = round(x1);
     yend = y1 + gradient * (xend - x1);
     xgap = fPartOfNumber(x1 + 0.5);
@@ -65,7 +62,6 @@ void XiaolinWu::drawLine(SDL_Renderer* renderer, Point p0, Point p1, Color color
         SDL_RenderDrawPoint(renderer, xpxl2, ypxl2 + 1);
     }
 
-    // Loop principal
     if (steep) {
         for (int x = xpxl1 + 1; x < xpxl2; x++) {
             SDL_SetRenderDrawColor(renderer, color.r, color.g, color.b, static_cast<uint8_t>(rfPartOfNumber(intery) * 255));

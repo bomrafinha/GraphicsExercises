@@ -7,7 +7,7 @@ int main(int argc, char* argv[]) {
     if (argc >= 2) {
        exercicio = createWork01(argv[1]);
     } else {
-        exercicio = createWork01("/home/rafinha/Projetos/GraphicsExercises/app/cercas.csv");
+        exercicio = createWork01("D:/Softwares/Faculdade/GraphicsExercises/app/scene.csv");
     }
     exercicio->run();
 

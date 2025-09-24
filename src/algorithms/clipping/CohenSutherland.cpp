@@ -15,10 +15,10 @@ bool CohenSutherland::clipLine(Point& p1, Point& p2, Point clipMin, Point clipMa
     bool accept = false;
 
     while (true) {
-        if (!(outcode1 | outcode2)) { // Aceitação trivial
+        if (!(outcode1 | outcode2)) { 
             accept = true;
             break;
-        } else if (outcode1 & outcode2) { // Rejeição trivial
+        } else if (outcode1 & outcode2) { 
             break;
         } else {
             int x = 0, y = 0;

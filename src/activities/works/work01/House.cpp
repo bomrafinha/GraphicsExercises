@@ -9,10 +9,6 @@ House::House(Point screenPosition, int screenWidth, int screenHeight,
     int wallHeight = static_cast<int>(screenHeight * 0.65f);
     int roofHeight = screenHeight - wallHeight;
 
-    // --- Geometria em Coordenadas Locais (0,0 = canto INFERIOR esquerdo da parede) ---
-    // O eixo Y cresce PARA CIMA neste sistema local.
-
-    // Corpo da casa
     Polygon body;
     body.vertices.push_back({0, 0});
     body.vertices.push_back({screenWidth, 0});
@@ -21,7 +17,6 @@ House::House(Point screenPosition, int screenWidth, int screenHeight,
     parts.push_back(body);
     partColors.push_back(wallColor);
 
-    // Telhado
     Polygon roof;
     roof.vertices.push_back({0, wallHeight});
     roof.vertices.push_back({screenWidth / 2, wallHeight + roofHeight});
@@ -29,7 +24,6 @@ House::House(Point screenPosition, int screenWidth, int screenHeight,
     parts.push_back(roof);
     partColors.push_back(roofColor);
 
-    // Porta
     int doorWidth = screenWidth / 4;
     int doorHeight = static_cast<int>(wallHeight * 0.8);
     Polygon door;
@@ -40,12 +34,10 @@ House::House(Point screenPosition, int screenWidth, int screenHeight,
     parts.push_back(door);
     partColors.push_back(doorColor);
 
-    // --- JANELAS (LÓGICA CORRIGIDA E EXPANDIDA) ---
-    int windowSize = screenWidth / 6; // Tamanho proporcional
-    int windowMarginX = screenWidth / 8; // Margem das laterais
-    int windowMarginY = (wallHeight - windowSize) / 2; // Centraliza verticalmente na parede
+    int windowSize = screenWidth / 6; 
+    int windowMarginX = screenWidth / 8; 
+    int windowMarginY = (wallHeight - windowSize) / 2; 
 
-    // Janela Esquerda
     Polygon windowLeftFrame;
     windowLeftFrame.vertices.push_back({windowMarginX, windowMarginY});
     windowLeftFrame.vertices.push_back({windowMarginX + windowSize, windowMarginY});
@@ -54,7 +46,6 @@ House::House(Point screenPosition, int screenWidth, int screenHeight,
     parts.push_back(windowLeftFrame);
     partColors.push_back(Color::White);
 
-    // Janela Direita
     int windowRightX = screenWidth - windowMarginX - windowSize;
     Polygon windowRightFrame;
     windowRightFrame.vertices.push_back({windowRightX, windowMarginY});
@@ -64,7 +55,6 @@ House::House(Point screenPosition, int screenWidth, int screenHeight,
     parts.push_back(windowRightFrame);
     partColors.push_back(Color::White);
     
-    // Janela do Sótão (no telhado)
     int atticWindowSize = windowSize / 2;
     int atticWindowX = screenWidth / 2 - atticWindowSize / 2;
     int atticWindowY = wallHeight + roofHeight / 4;
@@ -76,8 +66,6 @@ House::House(Point screenPosition, int screenWidth, int screenHeight,
     parts.push_back(atticWindowFrame);
     partColors.push_back(Color::White);
 
-    // --- Transformação Final ---
-    // Inverte o eixo Y do modelo local e o translada para a posição final na tela.
     for (auto& part : parts) {
         for (auto& vertex : part.vertices) {
             vertex.y = -vertex.y;

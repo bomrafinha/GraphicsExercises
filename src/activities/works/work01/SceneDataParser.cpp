@@ -1,10 +1,9 @@
 #include "SceneDataParser.h"
 #include "../../../utils/CsvFileReader.h"
 #include <sstream>
-#include <algorithm> // Para std::transform e std::replace
-#include <iostream> // Para debug
+#include <algorithm> 
+#include <iostream> 
 
-// --- Funções Auxiliares para Manipulação de String ---
 std::string trim(const std::string& str) {
     size_t first = str.find_first_not_of(" \t\n\r");
     if (std::string::npos == first) {
@@ -18,8 +17,6 @@ std::string toUpper(std::string str) {
     std::transform(str.begin(), str.end(), str.begin(), ::toupper);
     return str;
 }
-// --- FIM das Funções Auxiliares ---
-
 
 std::vector<SceneObjectData> SceneDataParser::parseSceneFile(const std::string& filePath) {
     std::vector<SceneObjectData> sceneData;
@@ -31,14 +28,12 @@ std::vector<SceneObjectData> SceneDataParser::parseSceneFile(const std::string& 
         std::string line = trim(rawLine);
         if (line.empty()) continue;
 
-        // --- NOVO: Substitui ':' por ';' antes de fazer o split ---
         std::replace(line.begin(), line.end(), ':', ';');
-        // --- FIM da substituição ---
 
         std::stringstream ss(line);
         std::string segment;
         std::vector<std::string> parts;
-        while (std::getline(ss, segment, ';')) { // Agora só precisamos de um split por ';'
+        while (std::getline(ss, segment, ';')) { 
             parts.push_back(trim(segment));
         }
 
@@ -46,10 +41,6 @@ std::vector<SceneObjectData> SceneDataParser::parseSceneFile(const std::string& 
 
         std::string key = toUpper(parts[0]);
 
-        // Lógica para identificar o tipo de objeto
-        // Se for um novo objeto (Tela, Casa, Arvore, etc.),
-        // um novo SceneObjectData é criado e adicionado ao vetor.
-        // As propriedades subsequentes preenchem este último objeto.
         if (key == "TELA" || key == "CASA" || key == "ARVORE" || key == "CERCA" || key == "SOL") {
             SceneObjectData newObject;
             if (key == "TELA") newObject.type = ObjectType::TELA;
@@ -58,14 +49,13 @@ std::vector<SceneObjectData> SceneDataParser::parseSceneFile(const std::string& 
             else if (key == "CERCA") newObject.type = ObjectType::CERCA;
             else if (key == "SOL") newObject.type = ObjectType::SOL;
             
-            currentType = newObject.type; // Atualiza o tipo atual
-            sceneData.push_back(newObject); // Adiciona o objeto vazio
-            continue; // Já adicionamos o placeholder, as propriedades vêm depois.
+            currentType = newObject.type;
+            sceneData.push_back(newObject); 
+            continue; 
         }
 
-        // Se chegamos aqui, é uma propriedade de um objeto já iniciado e adicionado ao vetor
         if (currentType != ObjectType::UNKNOWN && !sceneData.empty()) {
-            SceneObjectData& objToFill = sceneData.back(); // Pega o último objeto adicionado (o atual)
+            SceneObjectData& objToFill = sceneData.back();
 
             if (key == "RESOLUCAO" && parts.size() >= 3) {
                 objToFill.resolution.x = std::stoi(parts[1]);

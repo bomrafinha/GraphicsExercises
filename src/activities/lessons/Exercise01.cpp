@@ -1,10 +1,9 @@
 #include "../ActivityFactory.h"
-#include "../../core/App.h"       // Caminho corrigido
-#include "../../shapes/Line.h"   // Caminho corrigido
+#include "../../core/App.h"       
+#include "../../shapes/Line.h"   
 #include "../../dto/DrawingContext.h"
 #include "../../dto/LineData.h"
 
-// --- DECLARAÇÃO DA CLASSE (Nome simplificado) ---
 class Exercise01 : public App {
 private:
     DrawingContext context;
@@ -15,7 +14,6 @@ public:
     void onRender() override;
 };
 
-// --- IMPLEMENTAÇÃO DA CLASSE ---
 Exercise01::Exercise01() 
     : App("Exercicio 01: Linhas", 800, 600, Color(40, 40, 40)),
       context(), 
@@ -38,7 +36,6 @@ void Exercise01::onRender() {
     lineTool.draw(renderer, coord3, color3);
 }
 
-// --- A "FÁBRICA" (Nome simplificado) ---
 std::unique_ptr<App> createExercise01() {
     return std::make_unique<Exercise01>();
 }

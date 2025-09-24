@@ -18,28 +18,23 @@ Tree::Tree(Point position, int baseWidth, int totalHeight, Color trunkC, Color c
     int trunkHeight = static_cast<int>(totalHeight * 0.4);
     int canopyTotalHeight = totalHeight - trunkHeight;
     
-    // --- AJUSTE DE POSICIONAMENTO ---
-    // Deslocamento horizontal para alinhar o retângulo delimitador
     float offsetX = baseWidth / 2.0f;
     
-    // Define o tronco (cálculo original com ajuste de posição)
     trunk.vertices.push_back({position.x + offsetX - trunkWidth / 2, position.y});
     trunk.vertices.push_back({position.x + offsetX + trunkWidth / 2, position.y});
     trunk.vertices.push_back({position.x + offsetX + trunkWidth / 2, position.y - trunkHeight});
     trunk.vertices.push_back({position.x + offsetX - trunkWidth / 2, position.y - trunkHeight});
 
-    // Copa (cálculo original com ajuste de posição)
     int mainCanopyRadius = std::min(
         static_cast<int>(canopyTotalHeight * 0.8),
         static_cast<int>(baseWidth * 0.5)
     );
 
     Point centralCanopyPoint = {
-        position.x + offsetX, // Centralizado no retângulo delimitador
+        position.x + offsetX,
         position.y - trunkHeight - mainCanopyRadius
     };
 
-    // --- DAQUI PARA BAIXO O CÓDIGO É IDÊNTICO AO ORIGINAL ---
     canopyParts.push_back({centralCanopyPoint, mainCanopyRadius});
 
     int sideCanopyRadius = static_cast<int>(mainCanopyRadius * 0.7);
@@ -64,21 +59,6 @@ Tree::Tree(Point position, int baseWidth, int totalHeight, Color trunkC, Color c
 
     int deslocX = sideCanopyRadius * 5;
     int deslocY = sideCanopyRadius;
-
-    // for (auto& vertex : this->trunk.vertices) {
-    //     vertex.y -= deslocY;
-    //     // vertex.x += deslocX;
-    // }
-    
-    // for (auto& circle : this->canopyParts) {
-    //     circle.center.y -= deslocY; 
-    //     // circle.center.x += deslocX;
-    // }
-
-    // for (auto& apple : this->apples) {
-    //     apple.center.y -= deslocY;
-    //     // apple.center.x += deslocX;
-    // }
 }
 
 void Tree::draw(SDL_Renderer* renderer) {

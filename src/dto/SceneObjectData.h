@@ -2,7 +2,7 @@
 #define SCENE_OBJECT_DATA_H
 
 #include "../primitives/Point.h"
-#include "../primitives/Color.h" // Inclui Color
+#include "../primitives/Color.h"
 #include <string>
 #include <vector>
 
@@ -26,14 +26,10 @@ struct SceneObjectData {
     Point resolution = {0, 0};
     Point meters = {0, 0};
 
-    // --- NOVO MÉTODO AUXILIAR PARA CONVERTER STRINGS PARA OBJETOS COLOR ---
-    // Este método é quem 'sabe' mapear os nomes para as constantes estáticas da classe Color.
     static Color convertStringToColor(const std::string& colorName);
     
-    // Getters para cores específicas (exemplo)
     Color getMainColor() const { return convertStringToColor(color_main); }
     Color getWallColor() const { return convertStringToColor(color_wall); }
-    // ... e assim por diante para outras cores se precisar de getters explícitos
 };
 
 #endif
