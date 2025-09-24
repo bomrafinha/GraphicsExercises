@@ -6,7 +6,11 @@
         "**/CVS": true,
         "**/.DS_Store": true,
         "**/Thumbs.db": true,
-        "**/obj": true
+        "**/obj": true,
+        "**/codeblocks": true,
+        "**/app/SDL2.dll": true,
+        "**/app/GraphicsExercises.exe": true,
+        "**/app/GraphicsExercises": true
     },
     "files.associations": {
         "sstream": "cpp",

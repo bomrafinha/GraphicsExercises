@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<CodeBlocks_project_file>
+	<FileVersion major="1" minor="6" />
+	<Project>
+		<Option title="Trabalho 01" />
+		<Option compiler="gcc" />
+		<Build>
+			<Target title="Debug">
+				<Option output="bin/Debug/Trabalho1" prefix_auto="1" extension_auto="1" />
+				<Option object_output="obj/Debug/" />
+				<Option type="1" />
+				<Option compiler="gcc" />
+				<Compiler>
+					<Add option="-g" />
+					<Add directory="C:/SDL2/include" />
+					<Add directory="src" />
+				</Compiler>
+				<Linker>
+					<Add library="mingw32" />
+					<Add library="SDL2main" />
+					<Add library="SDL2" />
+					<Add directory="C:/SDL2/lib" />
+				</Linker>
+			</Target>
+		</Build>
+		<Compiler>
+			<Add option="-Wall" />
+			<Add option="-fexceptions" />
+		</Compiler>
+		<Unit filename="src/main.cpp" />
+		<Unit filename="src/core/App.h" />
+		<Unit filename="src/core/App.cpp" />
+		<Unit filename="src/dto/DrawingContext.h" />
+		<Unit filename="src/dto/LineData.h" />
+		<Unit filename="src/dto/RectangleData.h" />
+		<Unit filename="src/dto/CircleData.h" />
+		<Unit filename="src/dto/RegularPolygonData.h" />
+		<Unit filename="src/dto/SceneObjectData.h" />
+		<Unit filename="src/dto/SceneObjectData.cpp" />
+		<Unit filename="src/utils/CsvFileReader.h" />
+		<Unit filename="src/utils/CsvFileReader.cpp" />
+		<Unit filename="src/primitives/Color.h" />
+		<Unit filename="src/primitives/Color.cpp" />
+		<Unit filename="src/primitives/Point.h" />
+		<Unit filename="src/primitives/Point.cpp" />
+		<Unit filename="src/primitives/Polygon.h" />
+		<Unit filename="src/algorithms/AlgorithmType.h" />
+		<Unit filename="src/algorithms/Renderer.h" />
+		<Unit filename="src/algorithms/Renderer.cpp" />
+		<Unit filename="src/algorithms/drawing/Bresenham.h" />
+		<Unit filename="src/algorithms/drawing/Bresenham.cpp" />
+		<Unit filename="src/algorithms/drawing/XiaolinWu.h" />
+		<Unit filename="src/algorithms/drawing/XiaolinWu.cpp" />
+		<Unit filename="src/algorithms/drawing/Bezier.h" />
+		<Unit filename="src/algorithms/drawing/Bezier.cpp" />
+		<Unit filename="src/algorithms/filling/FloodFill.h" />
+		<Unit filename="src/algorithms/filling/FloodFill.cpp" />
+		<Unit filename="src/algorithms/filling/ScanFill.h" />
+		<Unit filename="src/algorithms/filling/ScanFill.cpp" />
+		<Unit filename="src/algorithms/clipping/CohenSutherland.h" />
+		<Unit filename="src/algorithms/clipping/CohenSutherland.cpp" />
+		<Unit filename="src/algorithms/clipping/LiangBarsky.h" />
+		<Unit filename="src/algorithms/clipping/LiangBarsky.cpp" />
+		<Unit filename="src/algorithms/clipping/MatthesDrakopoulos.h" />
+		<Unit filename="src/algorithms/clipping/MatthesDrakopoulos.cpp" />
+		<Unit filename="src/algorithms/clipping/SutherlandHodgman.h" />
+		<Unit filename="src/algorithms/clipping/SutherlandHodgman.cpp" />
+		<Unit filename="src/algorithms/transformations/Matrix3x3.h" />
+		<Unit filename="src/algorithms/transformations/Matrix3x3.cpp" />
+		<Unit filename="src/algorithms/transformations/Transform.h" />
+		<Unit filename="src/algorithms/transformations/Transform.cpp" />
+		<Unit filename="src/algorithms/transformations/WindowViewport.h" />
+		<Unit filename="src/algorithms/transformations/WindowViewport.cpp" />
+		<Unit filename="src/shapes/Line.h" />
+		<Unit filename="src/shapes/Line.cpp" />
+		<Unit filename="src/shapes/Rectangle.h" />
+		<Unit filename="src/shapes/Rectangle.cpp" />
+		<Unit filename="src/shapes/Circle.h" />
+		<Unit filename="src/shapes/Circle.cpp" />
+		<Unit filename="src/shapes/RegularPolygon.h" />
+		<Unit filename="src/shapes/RegularPolygon.cpp" />
+		<Unit filename="src/activities/ActivityFactory.h" />
+		<Unit filename="src/activities/works/work01/House.h" />
+		<Unit filename="src/activities/works/work01/House.cpp" />
+		<Unit filename="src/activities/works/work01/Tree.h" />
+		<Unit filename="src/activities/works/work01/Tree.cpp" />
+		<Unit filename="src/activities/works/work01/Sun.h" />
+		<Unit filename="src/activities/works/work01/Sun.cpp" />
+		<Unit filename="src/activities/works/work01/Fence.h" />
+		<Unit filename="src/activities/works/work01/Fence.cpp" />
+		<Unit filename="src/activities/works/work01/SceneDataParser.h" />
+		<Unit filename="src/activities/works/work01/SceneDataParser.cpp" />
+		<Unit filename="src/activities/works/work01/Work01.h" />
+		<Unit filename="src/activities/works/work01/Work01.cpp" />
+		<Extensions>
+			<lib_finder disable_auto="1" />
+		</Extensions>
+	</Project>
+</CodeBlocks_project_file>

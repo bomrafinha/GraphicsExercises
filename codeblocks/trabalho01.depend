@@ -1,0 +1,715 @@
+# depslib dependency file v1.0
+1758678378 source:d:\softwares\faculdade\graphicsexercises\codeblocks\src\activities\works\work01\fence.cpp
+	"Fence.h"
+	"../../../algorithms/transformations/Transform.h"
+	"../../../algorithms/Renderer.h"
+
+1758496743 d:\softwares\faculdade\graphicsexercises\codeblocks\src\activities\works\work01\fence.h
+	"../../../primitives/Polygon.h"
+	"../../../primitives/Color.h"
+	<vector>
+	<SDL2/SDL.h>
+
+1757547750 d:\softwares\faculdade\graphicsexercises\codeblocks\src\primitives\polygon.h
+	<vector>
+	"Point.h"
+
+1757547627 d:\softwares\faculdade\graphicsexercises\codeblocks\src\primitives\point.h
+
+1758499308 d:\softwares\faculdade\graphicsexercises\codeblocks\src\primitives\color.h
+	<cstdint>
+	<string>
+
+1690990556 c:\sdl2\include\sdl2\sdl.h
+	"SDL_main.h"
+	"SDL_stdinc.h"
+	"SDL_assert.h"
+	"SDL_atomic.h"
+	"SDL_audio.h"
+	"SDL_clipboard.h"
+	"SDL_cpuinfo.h"
+	"SDL_endian.h"
+	"SDL_error.h"
+	"SDL_events.h"
+	"SDL_filesystem.h"
+	"SDL_gamecontroller.h"
+	"SDL_guid.h"
+	"SDL_haptic.h"
+	"SDL_hidapi.h"
+	"SDL_hints.h"
+	"SDL_joystick.h"
+	"SDL_loadso.h"
+	"SDL_log.h"
+	"SDL_messagebox.h"
+	"SDL_metal.h"
+	"SDL_mutex.h"
+	"SDL_power.h"
+	"SDL_render.h"
+	"SDL_rwops.h"
+	"SDL_sensor.h"
+	"SDL_shape.h"
+	"SDL_system.h"
+	"SDL_thread.h"
+	"SDL_timer.h"
+	"SDL_version.h"
+	"SDL_video.h"
+	"SDL_locale.h"
+	"SDL_misc.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_main.h
+	"SDL_stdinc.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_stdinc.h
+	"SDL_config.h"
+	<sys/types.h>
+	<stdio.h>
+	<stdlib.h>
+	<stddef.h>
+	<stdarg.h>
+	<stdlib.h>
+	<malloc.h>
+	<stddef.h>
+	<stdarg.h>
+	<memory.h>
+	<string.h>
+	<strings.h>
+	<wchar.h>
+	<inttypes.h>
+	<stdint.h>
+	<ctype.h>
+	<math.h>
+	<float.h>
+	<alloca.h>
+	<malloc.h>
+	<malloc.h>
+	<malloc.h>
+	<stdlib.h>
+	<sal.h>
+	"begin_code.h"
+	<stdlib.h>
+	<string.h>
+	<stdio.h>
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_config.h
+	"SDL_platform.h"
+	<winsdkver.h>
+	<sdkddkver.h>
+
+1690990556 c:\sdl2\include\sdl2\sdl_platform.h
+	<AvailabilityMacros.h>
+	<TargetConditionals.h>
+	<winapifamily.h>
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\begin_code.h
+
+1690990556 c:\sdl2\include\sdl2\close_code.h
+
+1690990556 c:\sdl2\include\sdl2\sdl_assert.h
+	"SDL_stdinc.h"
+	"begin_code.h"
+	<signal.h>
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_atomic.h
+	"SDL_stdinc.h"
+	"SDL_platform.h"
+	"begin_code.h"
+	<sys/cpuinline.h>
+	<mbarrier.h>
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_audio.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"SDL_endian.h"
+	"SDL_mutex.h"
+	"SDL_thread.h"
+	"SDL_rwops.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_error.h
+	"SDL_stdinc.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_endian.h
+	"SDL_stdinc.h"
+	<intrin.h>
+	<endian.h>
+	<endian.h>
+	<sys/endian.h>
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_mutex.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_thread.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"SDL_atomic.h"
+	"SDL_mutex.h"
+	<process.h>
+	<process.h>
+	<stdlib.h>
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_rwops.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_clipboard.h
+	"SDL_stdinc.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_cpuinfo.h
+	"SDL_stdinc.h"
+	<intrin.h>
+	<intrin.h>
+	<arm_neon.h>
+	<altivec.h>
+	<arm_neon.h>
+	<armintr.h>
+	<arm_neon.h>
+	<arm64intr.h>
+	<arm64_neon.h>
+	<mm3dnow.h>
+	<lsxintrin.h>
+	<lasxintrin.h>
+	<immintrin.h>
+	<mmintrin.h>
+	<xmmintrin.h>
+	<emmintrin.h>
+	<pmmintrin.h>
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_events.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"SDL_video.h"
+	"SDL_keyboard.h"
+	"SDL_mouse.h"
+	"SDL_joystick.h"
+	"SDL_gamecontroller.h"
+	"SDL_quit.h"
+	"SDL_gesture.h"
+	"SDL_touch.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_video.h
+	"SDL_stdinc.h"
+	"SDL_pixels.h"
+	"SDL_rect.h"
+	"SDL_surface.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_pixels.h
+	"SDL_stdinc.h"
+	"SDL_endian.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_rect.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"SDL_pixels.h"
+	"SDL_rwops.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_surface.h
+	"SDL_stdinc.h"
+	"SDL_pixels.h"
+	"SDL_rect.h"
+	"SDL_blendmode.h"
+	"SDL_rwops.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_blendmode.h
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_keyboard.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"SDL_keycode.h"
+	"SDL_video.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_keycode.h
+	"SDL_stdinc.h"
+	"SDL_scancode.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_scancode.h
+	"SDL_stdinc.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_mouse.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"SDL_video.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_joystick.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"SDL_guid.h"
+	"SDL_mutex.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_guid.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_gamecontroller.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"SDL_rwops.h"
+	"SDL_sensor.h"
+	"SDL_joystick.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_sensor.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_quit.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_gesture.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"SDL_video.h"
+	"SDL_touch.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_touch.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"SDL_video.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_filesystem.h
+	"SDL_stdinc.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_haptic.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"SDL_joystick.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_hidapi.h
+	"SDL_stdinc.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_hints.h
+	"SDL_stdinc.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_loadso.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_log.h
+	"SDL_stdinc.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_messagebox.h
+	"SDL_stdinc.h"
+	"SDL_video.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_metal.h
+	"SDL_video.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_power.h
+	"SDL_stdinc.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_render.h
+	"SDL_stdinc.h"
+	"SDL_rect.h"
+	"SDL_video.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_shape.h
+	"SDL_stdinc.h"
+	"SDL_pixels.h"
+	"SDL_rect.h"
+	"SDL_surface.h"
+	"SDL_video.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_system.h
+	"SDL_stdinc.h"
+	"SDL_keyboard.h"
+	"SDL_render.h"
+	"SDL_video.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_timer.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_version.h
+	"SDL_stdinc.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_locale.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"begin_code.h"
+	"close_code.h"
+
+1690990556 c:\sdl2\include\sdl2\sdl_misc.h
+	"SDL_stdinc.h"
+	"begin_code.h"
+	"close_code.h"
+
+1758677817 d:\softwares\faculdade\graphicsexercises\codeblocks\src\algorithms\transformations\transform.h
+	"../../primitives/Polygon.h"
+	"../../primitives/Point.h"
+
+1758476585 d:\softwares\faculdade\graphicsexercises\codeblocks\src\algorithms\renderer.h
+	<SDL2/SDL.h>
+	"../primitives/Point.h"
+	"../primitives/Color.h"
+	"../primitives/Polygon.h"
+	"AlgorithmType.h"
+
+1758677723 d:\softwares\faculdade\graphicsexercises\codeblocks\src\algorithms\algorithmtype.h
+
+1758678410 source:d:\softwares\faculdade\graphicsexercises\codeblocks\src\activities\works\work01\house.cpp
+	"House.h"
+	"../../../algorithms/transformations/Transform.h"
+	"../../../algorithms/Renderer.h"
+	"../../../primitives/Color.h"
+
+1758496562 d:\softwares\faculdade\graphicsexercises\codeblocks\src\activities\works\work01\house.h
+	"../../../primitives/Polygon.h"
+	"../../../primitives/Color.h"
+	<vector>
+	<SDL2/SDL.h>
+
+1758678456 source:d:\softwares\faculdade\graphicsexercises\codeblocks\src\activities\works\work01\scenedataparser.cpp
+	"SceneDataParser.h"
+	"../../../utils/CsvFileReader.h"
+	<sstream>
+	<algorithm>
+	<iostream>
+
+1758678334 d:\softwares\faculdade\graphicsexercises\codeblocks\src\activities\works\work01\scenedataparser.h
+	"../../../dto/SceneObjectData.h"
+	<string>
+	<vector>
+
+1758677601 d:\softwares\faculdade\graphicsexercises\codeblocks\src\dto\sceneobjectdata.h
+	"../primitives/Point.h"
+	"../primitives/Color.h"
+	<string>
+	<vector>
+
+1758677166 d:\softwares\faculdade\graphicsexercises\codeblocks\src\utils\csvfilereader.h
+	<string>
+	<vector>
+	<fstream>
+
+1758496535 source:d:\softwares\faculdade\graphicsexercises\codeblocks\src\activities\works\work01\sun.cpp
+	"Sun.h"
+	"../../../algorithms/transformations/Transform.h"
+	"../../../shapes/Circle.h"
+	"../../../dto/DrawingContext.h"
+	"../../../algorithms/Renderer.h"
+	<cmath>
+
+1758496513 d:\softwares\faculdade\graphicsexercises\codeblocks\src\activities\works\work01\sun.h
+	"../../../primitives/Polygon.h"
+	"../../../primitives/Color.h"
+	"../../../dto/CircleData.h"
+	<vector>
+	<SDL2/SDL.h>
+
+1758677302 d:\softwares\faculdade\graphicsexercises\codeblocks\src\dto\circledata.h
+	"../primitives/Point.h"
+
+1758496799 d:\softwares\faculdade\graphicsexercises\codeblocks\src\shapes\circle.h
+	"../primitives/Color.h"
+	"../dto/DrawingContext.h"
+	"../dto/CircleData.h"
+	<SDL2/SDL.h>
+
+1758677315 d:\softwares\faculdade\graphicsexercises\codeblocks\src\dto\drawingcontext.h
+	"../primitives/Color.h"
+
+1758677215 source:d:\softwares\faculdade\graphicsexercises\codeblocks\src\activities\works\work01\tree.cpp
+	"Tree.h"
+	"../../../algorithms/transformations/Transform.h"
+	"../../../shapes/Circle.h"
+	"../../../dto/DrawingContext.h"
+	"../../../algorithms/Renderer.h"
+	<cmath>
+
+1758496350 d:\softwares\faculdade\graphicsexercises\codeblocks\src\activities\works\work01\tree.h
+	"../../../primitives/Polygon.h"
+	"../../../primitives/Color.h"
+	"../../../dto/CircleData.h"
+	<vector>
+	<SDL2/SDL.h>
+
+1758677248 source:d:\softwares\faculdade\graphicsexercises\codeblocks\src\activities\works\work01\work01.cpp
+	"Work01.h"
+	"../../../algorithms/transformations/WindowViewport.h"
+	"../../../dto/SceneObjectData.h"
+	"SceneDataParser.h"
+	<vector>
+	<memory>
+	"../../ActivityFactory.h"
+
+1758677279 d:\softwares\faculdade\graphicsexercises\codeblocks\src\activities\works\work01\work01.h
+	"../../../core/App.h"
+	"Sun.h"
+	"Fence.h"
+	"House.h"
+	"Tree.h"
+	<memory>
+	<vector>
+
+1758676939 d:\softwares\faculdade\graphicsexercises\codeblocks\src\core\app.h
+	<SDL2/SDL.h>
+	<string>
+	<memory>
+	"../algorithms/Renderer.h"
+	"../primitives/Color.h"
+
+1758677779 d:\softwares\faculdade\graphicsexercises\codeblocks\src\algorithms\transformations\windowviewport.h
+	"../../primitives/Point.h"
+
+1758502907 d:\softwares\faculdade\graphicsexercises\codeblocks\src\activities\activityfactory.h
+	"../core/App.h"
+	<memory>
+
+1758678237 source:d:\softwares\faculdade\graphicsexercises\codeblocks\src\algorithms\clipping\cohensutherland.cpp
+	"CohenSutherland.h"
+
+1758678166 d:\softwares\faculdade\graphicsexercises\codeblocks\src\algorithms\clipping\cohensutherland.h
+	"../../primitives/Point.h"
+
+1758070327 source:d:\softwares\faculdade\graphicsexercises\codeblocks\src\algorithms\clipping\liangbarsky.cpp
+	"LiangBarsky.h"
+	<algorithm>
+
+1758678157 d:\softwares\faculdade\graphicsexercises\codeblocks\src\algorithms\clipping\liangbarsky.h
+	"../../primitives/Point.h"
+
+1758071078 source:d:\softwares\faculdade\graphicsexercises\codeblocks\src\algorithms\clipping\matthesdrakopoulos.cpp
+	"MatthesDrakopoulos.h"
+
+1758678152 d:\softwares\faculdade\graphicsexercises\codeblocks\src\algorithms\clipping\matthesdrakopoulos.h
+	"../../primitives/Point.h"
+
+1758678189 source:d:\softwares\faculdade\graphicsexercises\codeblocks\src\algorithms\clipping\sutherlandhodgman.cpp
+	"SutherlandHodgman.h"
+	<limits>
+	<vector>
+
+1758678145 d:\softwares\faculdade\graphicsexercises\codeblocks\src\algorithms\clipping\sutherlandhodgman.h
+	"../../primitives/Polygon.h"
+	"../../primitives/Point.h"
+
+1758678026 source:d:\softwares\faculdade\graphicsexercises\codeblocks\src\algorithms\drawing\bezier.cpp
+	"Bezier.h"
+
+1758678034 d:\softwares\faculdade\graphicsexercises\codeblocks\src\algorithms\drawing\bezier.h
+	<SDL2/SDL.h>
+	<vector>
+	"../../primitives/Point.h"
+	"../../primitives/Color.h"
+
+1758678080 source:d:\softwares\faculdade\graphicsexercises\codeblocks\src\algorithms\drawing\bresenham.cpp
+	"Bresenham.h"
+	<cmath>
+
+1758678092 d:\softwares\faculdade\graphicsexercises\codeblocks\src\algorithms\drawing\bresenham.h
+	<SDL2/SDL.h>
+	"../../primitives/Point.h"
+	"../../primitives/Color.h"
+
+1758678110 source:d:\softwares\faculdade\graphicsexercises\codeblocks\src\algorithms\drawing\xiaolinwu.cpp
+	"XiaolinWu.h"
+	<cmath>
+	<algorithm>
+
+1758678119 d:\softwares\faculdade\graphicsexercises\codeblocks\src\algorithms\drawing\xiaolinwu.h
+	<SDL2/SDL.h>
+	"../../primitives/Point.h"
+	"../../primitives/Color.h"
+
+1758677962 source:d:\softwares\faculdade\graphicsexercises\codeblocks\src\algorithms\filling\floodfill.cpp
+	"FloodFill.h"
+	<stack>
+	<queue>
+	<vector>
+	<SDL2/SDL.h>
+
+1758677973 d:\softwares\faculdade\graphicsexercises\codeblocks\src\algorithms\filling\floodfill.h
+	<SDL2/SDL.h>
+	"../../primitives/Point.h"
+	"../../primitives/Color.h"
+
+1758677996 source:d:\softwares\faculdade\graphicsexercises\codeblocks\src\algorithms\filling\scanfill.cpp
+	"ScanFill.h"
+	<vector>
+	<algorithm>
+	<limits>
+
+1758677920 d:\softwares\faculdade\graphicsexercises\codeblocks\src\algorithms\filling\scanfill.h
+	<SDL2/SDL.h>
+	"../../primitives/Polygon.h"
+	"../../primitives/Color.h"
+
+1758677767 source:d:\softwares\faculdade\graphicsexercises\codeblocks\src\algorithms\renderer.cpp
+	"Renderer.h"
+	<SDL2/SDL_render.h>
+	"drawing/Bresenham.h"
+	"drawing/XiaolinWu.h"
+	"clipping/CohenSutherland.h"
+	"clipping/LiangBarsky.h"
+	"clipping/MatthesDrakopoulos.h"
+	"filling/ScanFill.h"
+	"filling/FloodFill.h"
+
+1758677908 source:d:\softwares\faculdade\graphicsexercises\codeblocks\src\algorithms\transformations\matrix3x3.cpp
+	"Matrix3x3.h"
+	<cmath>
+	<cstring>
+
+1758677865 d:\softwares\faculdade\graphicsexercises\codeblocks\src\algorithms\transformations\matrix3x3.h
+	"../../primitives/Point.h"
+	<vector>
+
+1758677845 source:d:\softwares\faculdade\graphicsexercises\codeblocks\src\algorithms\transformations\transform.cpp
+	"Transform.h"
+	"Matrix3x3.h"
+
+1758677798 source:d:\softwares\faculdade\graphicsexercises\codeblocks\src\algorithms\transformations\windowviewport.cpp
+	"WindowViewport.h"
+
+1758677667 source:d:\softwares\faculdade\graphicsexercises\codeblocks\src\core\app.cpp
+	"App.h"
+	<iostream>
+	<sstream>
+
+1758677401 source:d:\softwares\faculdade\graphicsexercises\codeblocks\src\dto\sceneobjectdata.cpp
+	"SceneObjectData.h"
+	<map>
+
+1758679315 source:d:\softwares\faculdade\graphicsexercises\codeblocks\src\main.cpp
+	"activities/ActivityFactory.h"
+	<memory>
+	<iostream>
+
+1758499332 source:d:\softwares\faculdade\graphicsexercises\codeblocks\src\primitives\color.cpp
+	"Color.h"
+
+1757547658 source:d:\softwares\faculdade\graphicsexercises\codeblocks\src\primitives\point.cpp
+	"Point.h"
+
+1758496777 source:d:\softwares\faculdade\graphicsexercises\codeblocks\src\shapes\circle.cpp
+	"Circle.h"
+	"../algorithms/Renderer.h"
+	<cmath>
+
+1758496873 source:d:\softwares\faculdade\graphicsexercises\codeblocks\src\shapes\line.cpp
+	"Line.h"
+	"../algorithms/Renderer.h"
+
+1758496885 d:\softwares\faculdade\graphicsexercises\codeblocks\src\shapes\line.h
+	"Shape.h"
+	"../primitives/Point.h"
+	"../primitives/Color.h"
+	"../dto/DrawingContext.h"
+	"../dto/LineData.h"
+
+1758496904 d:\softwares\faculdade\graphicsexercises\codeblocks\src\shapes\shape.h
+	<SDL2/SDL.h>
+
+1758677335 d:\softwares\faculdade\graphicsexercises\codeblocks\src\dto\linedata.h
+
+1758070472 source:d:\softwares\faculdade\graphicsexercises\codeblocks\src\shapes\rectangle.cpp
+	"Rectangle.h"
+	"../algorithms/Renderer.h"
+
+1758497040 d:\softwares\faculdade\graphicsexercises\codeblocks\src\shapes\rectangle.h
+	"../primitives/Color.h"
+	"../dto/DrawingContext.h"
+	"../dto/RectangleData.h"
+	<SDL2/SDL.h>
+
+1758677352 d:\softwares\faculdade\graphicsexercises\codeblocks\src\dto\rectangledata.h
+
+1758496961 source:d:\softwares\faculdade\graphicsexercises\codeblocks\src\shapes\regularpolygon.cpp
+	"RegularPolygon.h"
+	"../algorithms/Renderer.h"
+	"../primitives/Polygon.h"
+	<cmath>
+
+1758496915 d:\softwares\faculdade\graphicsexercises\codeblocks\src\shapes\regularpolygon.h
+	"../primitives/Color.h"
+	"../dto/DrawingContext.h"
+	"../dto/RegularPolygonData.h"
+	<SDL2/SDL.h>
+
+1758677365 d:\softwares\faculdade\graphicsexercises\codeblocks\src\dto\regularpolygondata.h
+	"../primitives/Point.h"
+
+1758677148 source:d:\softwares\faculdade\graphicsexercises\codeblocks\src\utils\csvfilereader.cpp
+	"CsvFileReader.h"
+	<iostream>
+
