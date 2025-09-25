@@ -4,8 +4,6 @@
 #include "../core/App.h"
 #include <memory>
 
-// --- Declarações das Funções de "Fábrica" ---
-// Nomes simplificados, sem o prefixo da aula.
 std::unique_ptr<App> createExercise01();
 std::unique_ptr<App> createExercise02(); 
 std::unique_ptr<App> createExercise03(); 

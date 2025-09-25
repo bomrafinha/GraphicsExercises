@@ -19,7 +19,7 @@ Work01::Work01(const std::string& csvFilePath) : App("Trabalho 01: Cena do CSV",
         this->sru_size = {40, 30};
         this->backgroundColor = Color::Blue;
         SDL_SetWindowSize(window, 1024, 768);
-        SDL_SetWindowTitle(window, "Trabalho 01: Cena (Padrao)");
+        SDL_SetWindowTitle(window, "Trabalho 01: Cena CSV");
     }
 
     Point srd_size = {width, height};

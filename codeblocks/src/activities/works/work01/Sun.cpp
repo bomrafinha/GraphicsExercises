@@ -35,7 +35,7 @@ Sun::Sun(Point screenPosition, int screenRadius, Color color) {
         rays.push_back(ray);
     }
     
-    this->translate(screenPosition.x, screenPosition.y);
+    this->translate(screenPosition.x + screenRadius, screenPosition.y);
 }
 
 void Sun::draw(SDL_Renderer* renderer) {
